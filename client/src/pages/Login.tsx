@@ -4,8 +4,10 @@ import { useAuth } from "../auth/AuthContext";
 import { ApiError } from "../lib/api";
 import { PasswordInput } from "../components/PasswordInput";
 import { Logo } from "../components/Logo";
+import { usePageMeta } from "../lib/head";
 
 export function Login() {
+  usePageMeta({ title: "Sign in", noindex: true });
   const { login } = useAuth();
   const navigate = useNavigate();
   const [username, setUsername] = useState("");

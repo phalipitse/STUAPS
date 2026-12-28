@@ -8,6 +8,7 @@ import { ForgotPassword } from "./pages/ForgotPassword";
 import { ForgotUsername } from "./pages/ForgotUsername";
 import { Privacy } from "./pages/Privacy";
 import { Landing } from "./pages/Landing";
+import { NotFound } from "./pages/NotFound";
 import { Dashboard } from "./pages/Dashboard";
 import { Institutions } from "./pages/Institutions";
 import { Properties } from "./pages/Properties";
@@ -74,6 +75,7 @@ export function App() {
         <Route path="payroll" element={<Payroll />} />
         <Route path="payroll/payslips/:id" element={<PayslipDetail />} />
       </Route>
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 }

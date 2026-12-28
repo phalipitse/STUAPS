@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { api, ApiError } from "../lib/api";
 import { formatRand } from "../lib/format";
+import { usePageMeta } from "../lib/head";
 
 interface LineItem {
   id: number;
@@ -34,6 +35,7 @@ interface InvoiceDetailResponse {
 }
 
 export function InvoiceDetail() {
+  usePageMeta({ title: "Invoice Details", noindex: true });
   const { id } = useParams();
   const [data, setData] = useState<InvoiceDetailResponse | null>(null);
   const [updating, setUpdating] = useState(false);

@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useInstitutions } from "../institutions/InstitutionContext";
 import { api, ApiError } from "../lib/api";
 import { formatRand } from "../lib/format";
+import { usePageMeta } from "../lib/head";
 
 const NO_INSTITUTION_MESSAGE =
   "Add an institution first — an invoice needs to belong to one before you can upload it.";
@@ -18,6 +19,7 @@ interface InvoiceRow {
 }
 
 export function Invoices() {
+  usePageMeta({ title: "Invoices", noindex: true });
   const { selectedId } = useInstitutions();
   const [invoices, setInvoices] = useState<InvoiceRow[]>([]);
   const [file, setFile] = useState<File | null>(null);

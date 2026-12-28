@@ -1,7 +1,12 @@
 import { Link } from "react-router-dom";
 import { Logo } from "../components/Logo";
+import { usePageMeta } from "../lib/head";
 
 export function Privacy() {
+  usePageMeta({
+    title: "Privacy Policy",
+    description: "What STUAPS collects, how it's used, and how student accommodation providers' data is protected.",
+  });
   return (
     <div className="page" style={{ maxWidth: 720, margin: "0 auto" }}>
       <Logo size={32} />

@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useInstitutions } from "../institutions/InstitutionContext";
 import { api, ApiError } from "../lib/api";
+import { usePageMeta } from "../lib/head";
 
 interface Property {
   id: number;
@@ -10,6 +11,7 @@ interface Property {
 }
 
 export function Properties() {
+  usePageMeta({ title: "Properties", noindex: true });
   const { selectedId } = useInstitutions();
   const [properties, setProperties] = useState<Property[]>([]);
   const [name, setName] = useState("");

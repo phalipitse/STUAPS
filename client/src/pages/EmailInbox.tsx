@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useInstitutions } from "../institutions/InstitutionContext";
 import { api, ApiError } from "../lib/api";
+import { usePageMeta } from "../lib/head";
 
 interface ConnectionStatus {
   gmailConfigured: boolean;
@@ -32,6 +33,7 @@ const ERROR_MESSAGES: Record<string, string> = {
 };
 
 export function EmailInbox() {
+  usePageMeta({ title: "Email Inbox", noindex: true });
   const { institutions } = useInstitutions();
   const [searchParams, setSearchParams] = useSearchParams();
   const [status, setStatus] = useState<ConnectionStatus | null>(null);

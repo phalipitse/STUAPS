@@ -4,6 +4,7 @@ import { useAuth } from "../auth/AuthContext";
 import { api, ApiError } from "../lib/api";
 import { formatRand } from "../lib/format";
 import { isSpeechRecognitionSupported, recognizeSpeech } from "../lib/speechRecognition";
+import { usePageMeta } from "../lib/head";
 
 interface Expense {
   id: number;
@@ -64,6 +65,7 @@ function startOfYearIso() {
 }
 
 export function FinancialStatements() {
+  usePageMeta({ title: "Financial Statements", noindex: true });
   const { tenant } = useAuth();
   const unlocked = tenant?.addonStatus === "active";
 

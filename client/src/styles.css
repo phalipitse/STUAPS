@@ -227,6 +227,19 @@ button {
   text-decoration: underline;
 }
 
+.not-found-text {
+  color: var(--color-muted);
+  line-height: 1.5;
+}
+
+.not-found-link {
+  display: inline-block;
+  margin-top: 0.5rem;
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 /* App shell */
 
 .app-shell {
@@ -1039,8 +1052,16 @@ button {
 
 @media (max-width: 640px) {
   .landing-nav-links {
-    gap: 1rem;
-    font-size: 0.85rem;
+    gap: 0.6rem;
+    font-size: 0.8rem;
+  }
+
+  .landing-nav-links a:not(.landing-nav-signin) {
+    display: none;
+  }
+
+  .landing-nav-signin {
+    padding: 0.4rem 0.75rem;
   }
 }
 

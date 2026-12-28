@@ -3,11 +3,16 @@ import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 import { api, ApiError } from "../lib/api";
 import { PasswordInput } from "../components/PasswordInput";
+import { usePageMeta } from "../lib/head";
 
 type Channel = "email" | "sms" | "both";
 type Step = "details" | "otp";
 
 export function Register() {
+  usePageMeta({
+    title: "Register your property",
+    description: "Create your STUAPS account to start reconciling student accommodation invoices and payments.",
+  });
   const { setSession } = useAuth();
   const navigate = useNavigate();
   const [step, setStep] = useState<Step>("details");

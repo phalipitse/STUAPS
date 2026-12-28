@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { useInstitutions } from "../institutions/InstitutionContext";
 import { api, ApiError } from "../lib/api";
 import { PasswordInput } from "../components/PasswordInput";
+import { usePageMeta } from "../lib/head";
 
 interface TeamMember {
   id: number;
@@ -12,6 +13,7 @@ interface TeamMember {
 }
 
 export function Team() {
+  usePageMeta({ title: "Team", noindex: true });
   const { institutions } = useInstitutions();
   const [members, setMembers] = useState<TeamMember[]>([]);
   const [username, setUsername] = useState("");

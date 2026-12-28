@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 import { api, ApiError } from "../lib/api";
 import { isLocked, trialDaysLeft } from "../lib/subscription";
+import { usePageMeta } from "../lib/head";
 
 type Plan = "monthly" | "annual";
 
@@ -36,6 +37,7 @@ interface Usage {
 }
 
 export function Billing() {
+  usePageMeta({ title: "Billing", noindex: true });
   const { tenant } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
   const [plan, setPlan] = useState<Plan>("monthly");

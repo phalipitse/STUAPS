@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { Logo } from "../components/Logo";
 import { api, ApiError } from "../lib/api";
+import { usePageMeta } from "../lib/head";
 
 const SA_PROVINCES_OR_COUNTRIES = [
   "South Africa",
@@ -14,6 +15,10 @@ const SA_PROVINCES_OR_COUNTRIES = [
 ];
 
 export function Landing() {
+  usePageMeta({
+    description:
+      "When NSFAS pays a student directly instead of paying you, STUAPS reconciles every funder invoice against your roster, shows who still owes what, and prints a dated request-for-payment letter.",
+  });
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [companyName, setCompanyName] = useState("");
