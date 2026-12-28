@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { api, ApiError } from "../lib/api";
+import { usePageMeta } from "../lib/head";
 
 interface TenantRow {
   id: number;
@@ -22,6 +23,7 @@ interface WaitlistRow {
 }
 
 export function Admin() {
+  usePageMeta({ title: "Admin", noindex: true });
   const [tenants, setTenants] = useState<TenantRow[]>([]);
   const [waitlist, setWaitlist] = useState<WaitlistRow[]>([]);
   const [error, setError] = useState<string | null>(null);

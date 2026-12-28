@@ -2,8 +2,10 @@ import { useState, type FormEvent } from "react";
 import { useInstitutions } from "../institutions/InstitutionContext";
 import { api, ApiError } from "../lib/api";
 import { SOUTH_AFRICAN_UNIVERSITIES, OTHER_INSTITUTION_OPTION } from "../lib/southAfricanUniversities";
+import { usePageMeta } from "../lib/head";
 
 export function Institutions() {
+  usePageMeta({ title: "Institutions", noindex: true });
   const { institutions, refresh } = useInstitutions();
   const [selected, setSelected] = useState("");
   const [customName, setCustomName] = useState("");

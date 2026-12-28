@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useInstitutions } from "../institutions/InstitutionContext";
 import { api } from "../lib/api";
 import { formatRand } from "../lib/format";
+import { usePageMeta } from "../lib/head";
 
 interface OutstandingEntry {
   invoiceId: number;
@@ -20,6 +21,7 @@ interface StudentOutstanding {
 }
 
 export function Outstanding() {
+  usePageMeta({ title: "Outstanding Balances", noindex: true });
   const { selectedId } = useInstitutions();
   const [rows, setRows] = useState<StudentOutstanding[]>([]);
 

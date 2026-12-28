@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useInstitutions } from "../institutions/InstitutionContext";
 import { api } from "../lib/api";
 import { formatRand } from "../lib/format";
+import { usePageMeta } from "../lib/head";
 
 interface InvoiceSummary {
   invoiceId: number;
@@ -27,6 +28,7 @@ interface TotalReport {
 }
 
 export function Dashboard() {
+  usePageMeta({ title: "Dashboard", noindex: true });
   const { selectedId } = useInstitutions();
   const [report, setReport] = useState<TotalReport | null>(null);
 

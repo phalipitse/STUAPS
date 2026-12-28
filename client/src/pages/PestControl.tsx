@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useInstitutions } from "../institutions/InstitutionContext";
 import { api, ApiError } from "../lib/api";
+import { usePageMeta } from "../lib/head";
 
 type Status = "never" | "overdue" | "due_soon" | "ok";
 
@@ -35,6 +36,7 @@ function findPestControlUrl(property: PropertyPestControl) {
 }
 
 export function PestControl() {
+  usePageMeta({ title: "Pest Control", noindex: true });
   const { selectedId } = useInstitutions();
   const [rows, setRows] = useState<PropertyPestControl[]>([]);
   const [loggingFor, setLoggingFor] = useState<number | null>(null);

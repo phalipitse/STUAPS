@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { api, ApiError } from "../lib/api";
 import { formatRand } from "../lib/format";
+import { usePageMeta } from "../lib/head";
 
 interface PayslipResponse {
   payslip: { id: number; periodStart: string; grossSalary: string };
@@ -11,6 +12,7 @@ interface PayslipResponse {
 }
 
 export function PayslipDetail() {
+  usePageMeta({ title: "Payslip", noindex: true });
   const { id } = useParams();
   const navigate = useNavigate();
   const [data, setData] = useState<PayslipResponse | null>(null);

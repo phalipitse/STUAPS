@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useInstitutions } from "../institutions/InstitutionContext";
 import { api } from "../lib/api";
 import { formatRand } from "../lib/format";
+import { usePageMeta } from "../lib/head";
 
 interface StudentBillingSummary {
   studentId: number;
@@ -16,6 +17,7 @@ interface StudentBillingSummary {
 }
 
 export function Students() {
+  usePageMeta({ title: "Students", noindex: true });
   const { selectedId } = useInstitutions();
   const [rows, setRows] = useState<StudentBillingSummary[]>([]);
 

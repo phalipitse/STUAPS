@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 import { api, ApiError } from "../lib/api";
 import { formatRand } from "../lib/format";
+import { usePageMeta } from "../lib/head";
 
 interface Employee {
   id: number;
@@ -32,6 +33,7 @@ function todayMonth() {
 }
 
 export function Payroll() {
+  usePageMeta({ title: "Payroll", noindex: true });
   const { tenant } = useAuth();
   const unlocked = tenant?.addonStatus === "active";
 

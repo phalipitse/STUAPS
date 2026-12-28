@@ -4,6 +4,7 @@ import { useAuth } from "../auth/AuthContext";
 import { useInstitutions } from "../institutions/InstitutionContext";
 import { api } from "../lib/api";
 import { formatRand } from "../lib/format";
+import { usePageMeta } from "../lib/head";
 
 interface OutstandingEntry {
   invoiceId: number;
@@ -27,6 +28,7 @@ const today = new Date().toLocaleDateString("en-ZA", {
 });
 
 export function DemandLetter() {
+  usePageMeta({ title: "Demand Letter", noindex: true });
   const { studentId } = useParams();
   const [searchParams] = useSearchParams();
   const institutionId = searchParams.get("institutionId");

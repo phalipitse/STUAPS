@@ -2,10 +2,12 @@ import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { api, ApiError } from "../lib/api";
 import { PasswordInput } from "../components/PasswordInput";
+import { usePageMeta } from "../lib/head";
 
 type Step = "request" | "reset" | "done";
 
 export function ForgotPassword() {
+  usePageMeta({ title: "Forgot password", noindex: true });
   const navigate = useNavigate();
   const [step, setStep] = useState<Step>("request");
   const [usernameOrEmail, setUsernameOrEmail] = useState("");
